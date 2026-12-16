@@ -1,5 +1,5 @@
 ---
-title: Everyone knows you. But that is not the problem
+title: Everyone knows you, but that is not the problem
 category: Marketing Strategy
 date: 2026-12-17
 excerpt: >-
