@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-72K4162M29"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-72K4162M29');
+</script>
+<title>Guides | Something Different</title>
+<meta name="description" content="Practical guides on brand, marketing and growth strategy by Gareth O'Connor. Longer, useful reads designed to help leadership teams make better decisions.">
+<link rel="canonical" href="https://somethingdifferent.co.nz/guides">
+<meta name="theme-color" content="#004240">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Something Different">
+<meta property="og:title" content="Guides | Something Different">
+<meta property="og:description" content="Practical guides on brand, marketing and growth strategy to help leadership teams make better decisions.">
+<meta property="og:url" content="https://somethingdifferent.co.nz/guides">
+<meta property="og:image" content="https://somethingdifferent.co.nz/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guides | Something Different">
+<meta name="twitter:description" content="Practical guides on brand, marketing and growth strategy to help leadership teams make better decisions.">
+<meta name="twitter:image" content="https://somethingdifferent.co.nz/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Guides | Something Different",
+  "description": "Practical guides on brand, marketing and growth strategy by Gareth O'Connor.",
+  "url": "https://somethingdifferent.co.nz/guides",
+  "isPartOf": { "@type": "Blog", "name": "Something Different Musings", "url": "https://somethingdifferent.co.nz/musings.html" },
+  "author": { "@type": "Person", "name": "Gareth O'Connor" },
+  "publisher": { "@type": "Organization", "name": "Something Different", "logo": { "@type": "ImageObject", "url": "https://somethingdifferent.co.nz/assets/logo.png" } }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Something Different"></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav class="nav-links" id="nav">
+      <a href="index.html#outcomes">Outcomes</a>
+      <a href="index.html#method">The Method</a>
+      <a href="index.html#proof">Proof</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Ways in</a>
+      <a href="musings.html">Musings</a>
+      <a class="btn btn-primary" href="contact.html">Book a conversation</a>
+    </nav>
+  </div>
+</header>
+
+<section class="musings-head">
+  <div class="container">
+    <p class="eyebrow">Guides</p>
+    <h1>Guides worth your time.</h1>
+    <p class="lead" style="max-width:62ch;">The longer, more useful reads: practical guides on brand, marketing and growth strategy, written to help leadership teams think more clearly and make better decisions. Free to read, and a good place to start if you'd like a sense of how I think before we ever talk.</p>
+
+    <div class="controls">
+      <div class="search">
+        <input type="search" id="search" placeholder="Search the guides…" aria-label="Search guides">
+      </div>
+    </div>
+
+    <div class="sortbar">
+      <span id="count"></span>
+      <label>Sort:
+        <select id="sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="short">Quickest read</option>
+          <option value="long">Longest read</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px;">
+  <div class="container">
+    <div class="cards" id="cards"></div>
+    <p style="margin-top:36px;"><a class="read" href="musings.html">Browse all Musings →</a></p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Something Different"></a>
+      <p style="margin-top:10px;max-width:36ch;">Brand &amp; growth strategy consultancy. Helping leadership teams get to the root and grow.</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="contact.html">Get in touch</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/musings-data.js"></script>
+<script>
+(function () {
+  var CATEGORY = "Useful Guides";
+  var DATA = (window.MUSINGS || []).filter(function (p) { return p.category === CATEGORY; });
+  var state = { q: "", sort: "new" };
+
+  var cards = document.getElementById("cards");
+  var countEl = document.getElementById("count");
+  var searchEl = document.getElementById("search");
+  var sortEl = document.getElementById("sort");
+
+  searchEl.addEventListener("input", function () { state.q = this.value.toLowerCase().trim(); render(); });
+  sortEl.addEventListener("change", function () { state.sort = this.value; render(); });
+
+  function sorters(a, b) {
+    switch (state.sort) {
+      case "old": return a.date < b.date ? -1 : 1;
+      case "short": return a.readMin - b.readMin;
+      case "long": return b.readMin - a.readMin;
+      default: return a.date < b.date ? 1 : -1;
+    }
+  }
+
+  function render() {
+    var list = DATA.filter(function (p) {
+      return !state.q ||
+        p.title.toLowerCase().indexOf(state.q) > -1 ||
+        (p.excerpt || "").toLowerCase().indexOf(state.q) > -1;
+    }).sort(sorters);
+
+    countEl.textContent = list.length + (list.length === 1 ? " guide" : " guides");
+    cards.innerHTML = "";
+
+    if (!list.length) {
+      cards.innerHTML = '<p class="no-results">No guides match that search. Try a different keyword or clear it.</p>';
+      return;
+    }
+
+    list.forEach(function (p) {
+      var el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML =
+        '<span class="tag c-guides">' + p.category + '</span>' +
+        '<h3><a href="' + p.url + '">' + p.title + '</a></h3>' +
+        '<p class="meta">' + p.dateDisplay + ' &middot; ' + p.readMin + ' min read</p>' +
+        '<p class="excerpt">' + (p.excerpt || "") + '</p>' +
+        '<a class="read" href="' + p.url + '">Read guide →</a>';
+      cards.appendChild(el);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
