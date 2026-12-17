@@ -1,12 +1,10 @@
 ---
-title: "A Useful Guide to Marketing"
-category: "Useful Guides"
-date: "2026-05-12"
-dateDisplay: "12 May 2026"
+title: A Useful Guide to Marketing
+category: Marketing Strategy
+date: 2026-05-12
+dateDisplay: 12 May 2026
 readMin: 10
-hero: "https://www.datocms-assets.com/121193/1778644609-screenshot-2026-05-13-at-15-56-31.png?w=1000&fit=max&auto=format"
 ---
-
 **Evidence over fashion. Effects over tactics.**
 
 Funnels. Algorithms. Attribution models. Martech stacks. Dashboards. AI-generated content. Endless optimisation.
